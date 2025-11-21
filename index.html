@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html><head><title>Admin</title>
+<style>
+body{background:#000;color:#0f0;font-family:arial;text-align:center;padding-top:100px;}
+input{padding:10px;font-size:18px;width:160px;margin:8px;}
+button{padding:10px 20px;font-size:18px;background:#0f0;color:#000;border:none;cursor:pointer;}
+#login, #main{display:none;}
+</style>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+</head>
+<body>
+
+<!-- লগইন পেজ -->
+<div id="login">
+  <h3>Password</h3>
+  <input type="password" id="p">
+  <button onclick="login()">Enter</button>
+</div>
+
+<!-- কন্ট্রোল পেজ -->
+<div id="main">
+  <h3>Crash Control</h3>
+  <input type="number" step="0.01" id="x" placeholder="2.55">
+  <button onclick="setCrash()">SET</button>
+  <div id="msg" style="color:yellow;margin-top:10px;"></div>
+</div>
+
+<script>
+firebase.initializeApp({
+  apiKey:"AIzaSyDG9GyhfZEzOOQD45_v-CmMOVaYT9rI8sw",
+  authDomain:"lucky-dea5a.firebaseapp.com",
+  projectId:"lucky-dea5a",
+  storageBucket:"lucky-dea5a.firebasestorage.app",
+  messagingSenderId:"333866391686",
+  appId:"1:333866391686:web:c9567b945029cd1a359907"
+});
+const db = firebase.database().ref("crash");
+
+// প্রথমে লগইন দেখাবে
+document.getElementById("login").style.display = "block";
+
+function login(){
+  if(document.getElementById("p").value === "1234"){
+    document.getElementById("login").style.display = "none";
+    document.getElementById("main").style.display = "block";
+  }else{
+    alert("Wrong");
+  }
+}
+
+function setCrash(){
+  let v = parseFloat(document.getElementById("x").value);
+  if(v >= 1.00){
+    db.set({value:v});
+    document.getElementById("msg").innerHTML = "Set → "+v+"x";
+    document.getElementById("x").value = "";
+  }else{
+    alert("1.00+");
+  }
+}
+</script>
+</body>
+</html>
